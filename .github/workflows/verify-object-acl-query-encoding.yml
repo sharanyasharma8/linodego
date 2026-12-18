@@ -1,0 +1,49 @@
+name: Verify object ACL query encoding
+
+on:
+  push:
+    branches:
+      - verify/object-acl-query-encoding
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+
+      - name: Show Go version
+        run: go version
+
+      - name: Run focused regression test
+        run: go test . -run '^TestGetObjectStorageObjectACLConfig_EncodesObjectName$'
+
+      - name: Run unit tests
+        run: make test-unit
+
+      - name: Run vet and build
+        run: make build SKIP_LINT=1
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+
+      - name: Run golangci-lint
+        uses: golangci/golangci-lint-action@v9
+        with:
+          version: latest

@@ -29,6 +29,9 @@ jobs:
       - name: Run unit tests
         run: make test-unit
 
+      - name: Run fixture-backed integration tests
+        run: make test-int
+
       - name: Run vet and build
         run: make build SKIP_LINT=1
 
